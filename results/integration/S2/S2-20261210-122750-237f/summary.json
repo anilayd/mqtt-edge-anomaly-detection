@@ -1,0 +1,127 @@
+{
+  "run_id": "S2-20261210-122750-237f",
+  "scenario": "S2",
+  "label": "smoke",
+  "title": "Documented air leakage (E3 onset)",
+  "source_window": [
+    "2020-06-05 08:00:00",
+    "2020-06-05 14:00:00"
+  ],
+  "replay_speed": 1000.0,
+  "max_gap_wait_seconds": 1.0,
+  "replay_mode": "time-scaled historical replay (accelerated), source gaps capped for waiting only",
+  "rows_in_window": 60,
+  "first_source_timestamp": "2020-06-05 08:00:08",
+  "last_source_timestamp": "2020-06-05 08:09:53",
+  "max_source_gap_s": 10.0,
+  "observed_hours": 0.163,
+  "publisher": {
+    "run_id": "S2-20261210-122750-237f",
+    "attempted": 60,
+    "acknowledged": 60,
+    "failed": 0,
+    "interrupted": false,
+    "wall_seconds": 1.592,
+    "source_first": "2020-06-05T08:00:08",
+    "source_last": "2020-06-05T08:09:53"
+  },
+  "delivery": {
+    "expected_ids": 60,
+    "unique_inference_received": 60,
+    "missing_ids": [],
+    "missing_count": 0,
+    "unexpected_count": 0,
+    "duplicate_inference_receipts": 0,
+    "duplicate_alert_receipts": 0,
+    "complete": true
+  },
+  "persisted_in_sqlite": {
+    "unique_inference_rows": 60,
+    "alert_rows": {
+      "baseline:raw": 1
+    },
+    "duplicate_receipts": 0
+  },
+  "parity_vs_offline": {
+    "atol": 1e-09,
+    "rtol": 1e-07,
+    "iforest": {
+      "compared": 60,
+      "max_abs_score_diff": 0.0,
+      "score_mismatches": 0,
+      "flag_mismatches": 0
+    },
+    "baseline": {
+      "compared": 60,
+      "max_abs_score_diff": 0.0,
+      "score_mismatches": 0,
+      "flag_mismatches": 0
+    }
+  },
+  "latency_ms": {
+    "publish_to_inference_receipt": {
+      "n": 60,
+      "median": 32.956396,
+      "p95": 100.55767319999998,
+      "max": 110.280709
+    },
+    "edge_processing_validation_plus_both_models": {
+      "median": 3.3919375,
+      "p95": 10.927584799999961
+    },
+    "model_only_iforest": {
+      "median": 3.310646,
+      "p95": 10.75670174999996
+    },
+    "model_only_baseline": {
+      "median": 0.018125,
+      "p95": 0.029472299999999996
+    },
+    "clock": "single process, time.perf_counter_ns (monotonic); same host"
+  },
+  "throughput_msgs_per_s": 37.69,
+  "detection": {
+    "iforest": {
+      "raw_alarm_samples": 0,
+      "raw_alarm_rate": 0.0,
+      "raw_alarms_per_observed_hour": 0.0,
+      "debounce3_notifications_offline": 0,
+      "online_alerts_received": {
+        "raw": 0,
+        "debounce3": 0
+      },
+      "online_matches_offline_policy": true,
+      "raw_alarms_outside_documented_intervals": 0,
+      "raw_alarms_inside_documented_intervals": 0,
+      "event": {
+        "event_id": "E3",
+        "documented_onset": "2020-06-05 10:00:00",
+        "window_starts_before_onset": true,
+        "first_raw_alarm_delay_min": null,
+        "first_debounce3_notification_delay_min": null,
+        "raw_alarms_before_onset": 0
+      }
+    },
+    "baseline": {
+      "raw_alarm_samples": 1,
+      "raw_alarm_rate": 0.016666666666666666,
+      "raw_alarms_per_observed_hour": 6.153846153846153,
+      "debounce3_notifications_offline": 0,
+      "online_alerts_received": {
+        "raw": 1,
+        "debounce3": 0
+      },
+      "online_matches_offline_policy": true,
+      "raw_alarms_outside_documented_intervals": 1,
+      "raw_alarms_inside_documented_intervals": 0,
+      "event": {
+        "event_id": "E3",
+        "documented_onset": "2020-06-05 10:00:00",
+        "window_starts_before_onset": true,
+        "first_raw_alarm_delay_min": null,
+        "first_debounce3_notification_delay_min": null,
+        "raw_alarms_before_onset": 1
+      }
+    }
+  }
+}

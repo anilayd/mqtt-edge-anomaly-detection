@@ -1,0 +1,403 @@
+{
+  "rendered_at": "2026-12-27 23:01:46 +0300",
+  "recorded_at": "2026-12-27 22:58:30 +0300",
+  "video": "CMP764_Anil_Aydin_Demo.mp4",
+  "verification": {
+    "checks": {
+      "h264_yuv420p": true,
+      "1920x1080": true,
+      "30_fps": true,
+      "bt709_limited_range": true,
+      "cards_constant_and_frame_count": true,
+      "no_audio_or_other_streams": true,
+      "full_decode_without_errors": true,
+      "no_black_clips": true,
+      "faststart": true,
+      "subtitles_ordered_without_overlap": true,
+      "subtitles_within_video": true
+    },
+    "duration_s": 254.23,
+    "size_bytes": 10459577,
+    "subtitle_count": 45
+  },
+  "runs": {
+    "S1": {
+      "run_id": "S1-20261227-225613-d255",
+      "exit_code": 0,
+      "checks": {
+        "delivery_complete": true,
+        "score_parity": true,
+        "anomaly_flag_parity": true,
+        "mqtt_notification_counts": true,
+        "sqlite_persistence": true
+      },
+      "dashboard_showed": [
+        "S1-20261227-225613-d255",
+        "2,179",
+        "4 / 0"
+      ],
+      "source": "results/integration/S1/S1-20261227-225613-d255/summary.json"
+    },
+    "S2": {
+      "run_id": "S2-20261227-225710-8a20",
+      "exit_code": 0,
+      "checks": {
+        "delivery_complete": true,
+        "score_parity": true,
+        "anomaly_flag_parity": true,
+        "mqtt_notification_counts": true,
+        "sqlite_persistence": true
+      },
+      "dashboard_showed": [
+        "S2-20261227-225710-8a20",
+        "2,179",
+        "1448 / 1"
+      ],
+      "source": "results/integration/S2/S2-20261227-225710-8a20/summary.json"
+    },
+    "S3": {
+      "exit_code": 0,
+      "raw": 33560,
+      "debounce3": 265,
+      "identical_to_previous_csv": true,
+      "source": "results/integration/s3_policy_comparison.csv"
+    }
+  },
+  "commands": [
+    {
+      "name": "broker",
+      "command": "docker compose up -d --no-recreate",
+      "service": false
+    },
+    {
+      "name": "edge_service",
+      "command": ".venv/bin/python -m src.edge_service",
+      "service": true
+    },
+    {
+      "name": "collector",
+      "command": ".venv/bin/python -m src.collector",
+      "service": true
+    },
+    {
+      "name": "dashboard",
+      "command": ".venv/bin/streamlit run dashboard/app.py --server.address 127.0.0.1 --server.headless true",
+      "service": true
+    },
+    {
+      "name": "S1_run",
+      "command": ".venv/bin/python -m src.run_scenario --scenario S1 --speed 1000 --label demo-video",
+      "service": false,
+      "exit_code": 0,
+      "seconds": 26.2
+    },
+    {
+      "name": "S2_run",
+      "command": ".venv/bin/python -m src.run_scenario --scenario S2 --speed 1000 --label demo-video",
+      "service": false,
+      "exit_code": 0,
+      "seconds": 26.3
+    },
+    {
+      "name": "S3_run",
+      "command": ".venv/bin/python -m src.policy_evaluate",
+      "service": false,
+      "exit_code": 0,
+      "seconds": 7.8
+    }
+  ],
+  "measured": {
+    "S1": {
+      "messages": 2179,
+      "iforest:raw": 4,
+      "iforest:debounce3": 0,
+      "baseline:raw": 16,
+      "baseline:debounce3": 0,
+      "latency_ms": {
+        "n": 2179,
+        "median": 23.553791,
+        "p95": 45.7302378,
+        "max": 99.563167
+      }
+    },
+    "S2": {
+      "messages": 2179,
+      "iforest:raw": 1448,
+      "iforest:debounce3": 1,
+      "baseline:raw": 6,
+      "baseline:debounce3": 0,
+      "latency_ms": {
+        "n": 2179,
+        "median": 25.323666,
+        "p95": 47.0739083,
+        "max": 68.143333
+      },
+      "event": {
+        "event_id": "E3",
+        "documented_onset": "2020-06-05 10:00:00",
+        "window_starts_before_onset": true,
+        "first_raw_alarm_delay_min": 0.73,
+        "first_debounce3_notification_delay_min": 1.88,
+        "raw_alarms_before_onset": 3
+      }
+    },
+    "S3": {
+      "raw": 33560,
+      "debounce3": 265,
+      "reduction_percent": 99.21
+    },
+    "offline_metrics": {
+      "precision": 0.5741954707985697,
+      "recall": 0.643319756960673,
+      "f1": 0.6067953522058128,
+      "roc_auc": 0.9842901313102468,
+      "pr_auc_average_precision": 0.46247500340900954
+    },
+    "model_only_latency_ms": {
+      "median": 3.0033335,
+      "p95": 3.32680445
+    }
+  },
+  "metric_provenance": {
+    "S1/S2": "evidence/S*_summary.json (recorded runs)",
+    "S3": "evidence/s3_policy_comparison.csv (recorded run)",
+    "offline metrics": "results/metrics.json (saved, not re-run)",
+    "model-only latency": "results/latency.json (saved benchmark, not re-run)",
+    "10 December latency": "summary.json of S1-20261210-161153-9aa6, S2-20261210-161225-d50e"
+  },
+  "timeline": [
+    {
+      "scene": "title",
+      "start_s": 0.0,
+      "duration_s": 8.63,
+      "source": "card",
+      "last_frame_held_s": null
+    },
+    {
+      "scene": "architecture",
+      "start_s": 8.63,
+      "duration_s": 20.73,
+      "source": "card",
+      "last_frame_held_s": null
+    },
+    {
+      "scene": "startup",
+      "start_s": 29.37,
+      "duration_s": 15.73,
+      "source": "startup.mp4 [0.2-5.5 s]",
+      "last_frame_held_s": 10.42
+    },
+    {
+      "scene": "dashboard-ready",
+      "start_s": 45.1,
+      "duration_s": 6.07,
+      "source": "dashboard_ready.mp4 [0.0-5.1 s]",
+      "last_frame_held_s": 1.0
+    },
+    {
+      "scene": "S1-command",
+      "start_s": 51.17,
+      "duration_s": 4.7,
+      "source": "S1_terminal.mp4 [0.2-4.8 s]",
+      "last_frame_held_s": 0.08
+    },
+    {
+      "scene": "S1-dashboard",
+      "start_s": 55.87,
+      "duration_s": 48.87,
+      "source": "S1_dashboard.mp4 [3.0-50.0 s]",
+      "last_frame_held_s": 1.86
+    },
+    {
+      "scene": "S1-validated",
+      "start_s": 104.73,
+      "duration_s": 4.73,
+      "source": "S1_terminal.mp4 [26.7-29.7 s]",
+      "last_frame_held_s": 1.73
+    },
+    {
+      "scene": "S2-command",
+      "start_s": 109.47,
+      "duration_s": 4.7,
+      "source": "S2_terminal.mp4 [0.2-4.9 s]",
+      "last_frame_held_s": 0
+    },
+    {
+      "scene": "S2-dashboard",
+      "start_s": 114.17,
+      "duration_s": 49.97,
+      "source": "S2_dashboard.mp4 [3.9-50.1 s]",
+      "last_frame_held_s": 3.76
+    },
+    {
+      "scene": "S2-validated",
+      "start_s": 164.13,
+      "duration_s": 4.5,
+      "source": "S2_terminal.mp4 [26.8-29.8 s]",
+      "last_frame_held_s": 1.49
+    },
+    {
+      "scene": "validation",
+      "start_s": 168.63,
+      "duration_s": 11.47,
+      "source": "card",
+      "last_frame_held_s": null
+    },
+    {
+      "scene": "history",
+      "start_s": 180.1,
+      "duration_s": 10.33,
+      "source": "history.mp4 [0.0-10.3 s]",
+      "last_frame_held_s": 0.01
+    },
+    {
+      "scene": "S3-command",
+      "start_s": 190.43,
+      "duration_s": 5.63,
+      "source": "S3_terminal.mp4 [0.2-3.5 s]",
+      "last_frame_held_s": 2.33
+    },
+    {
+      "scene": "S3-output",
+      "start_s": 196.07,
+      "duration_s": 4.8,
+      "source": "S3_terminal.mp4 [8.2-11.9 s]",
+      "last_frame_held_s": 1.11
+    },
+    {
+      "scene": "S3-result",
+      "start_s": 200.87,
+      "duration_s": 17.97,
+      "source": "card",
+      "last_frame_held_s": null
+    },
+    {
+      "scene": "metrics",
+      "start_s": 218.83,
+      "duration_s": 9.53,
+      "source": "card",
+      "last_frame_held_s": null
+    },
+    {
+      "scene": "latency",
+      "start_s": 228.37,
+      "duration_s": 9.33,
+      "source": "card",
+      "last_frame_held_s": null
+    },
+    {
+      "scene": "limits",
+      "start_s": 237.7,
+      "duration_s": 11.03,
+      "source": "card",
+      "last_frame_held_s": null
+    },
+    {
+      "scene": "credits",
+      "start_s": 248.73,
+      "duration_s": 5.5,
+      "source": "card",
+      "last_frame_held_s": null
+    }
+  ],
+  "clips": {
+    "startup": {
+      "file": "startup.mp4",
+      "seconds": 5.511,
+      "captured_fps": 9.6,
+      "marks": {
+        "begin": 1.001,
+        "broker": 1.434,
+        "edge_service": 2.852,
+        "collector": 2.957,
+        "dashboard": 3.465
+      }
+    },
+    "dashboard_ready": {
+      "file": "dashboard_ready.mp4",
+      "seconds": 5.063,
+      "captured_fps": 11.8,
+      "marks": {}
+    },
+    "S1_terminal": {
+      "file": "S1_terminal.mp4",
+      "seconds": 50.004,
+      "captured_fps": 7.9,
+      "marks": {
+        "command": 1.006,
+        "replaying": 3.326,
+        "exit": 27.219,
+        "end": 29.722
+      }
+    },
+    "S1_dashboard": {
+      "file": "S1_dashboard.mp4",
+      "seconds": 49.97,
+      "captured_fps": 19.6,
+      "marks": {
+        "command": 1.004,
+        "replaying": 3.325,
+        "live": 3.963,
+        "scroll_charts": 8.964,
+        "scroll_score": 18.576,
+        "exit": 27.217,
+        "complete": 29.721,
+        "notifications": 33.722,
+        "top": 42.841
+      }
+    },
+    "S2_terminal": {
+      "file": "S2_terminal.mp4",
+      "seconds": 50.038,
+      "captured_fps": 8.0,
+      "marks": {
+        "command": 1.006,
+        "replaying": 3.422,
+        "exit": 27.282,
+        "end": 29.79
+      }
+    },
+    "S2_dashboard": {
+      "file": "S2_dashboard.mp4",
+      "seconds": 50.061,
+      "captured_fps": 19.1,
+      "marks": {
+        "command": 1.004,
+        "replaying": 3.42,
+        "live": 4.858,
+        "scroll_charts": 9.86,
+        "scroll_score": 19.475,
+        "exit": 27.28,
+        "complete": 29.788,
+        "notifications": 33.788,
+        "top": 42.89
+      }
+    },
+    "history": {
+      "file": "history.mp4",
+      "seconds": 10.325,
+      "captured_fps": 19.4,
+      "marks": {
+        "open": 3.001,
+        "selected": 5.804
+      }
+    },
+    "S3_terminal": {
+      "file": "S3_terminal.mp4",
+      "seconds": 11.873,
+      "captured_fps": 7.9,
+      "marks": {
+        "command": 1.01,
+        "exit": 8.782
+      }
+    }
+  },
+  "broker_was_already_running": true,
+  "tools": {
+    "python": "3.12.16",
+    "chrome": "159.0.8154.113",
+    "ffmpeg": "9.1",
+    "macos": "15.5"
+  },
+  "video_sha256": "65579e845b5c88340c52f775ccd7327cf5d52a4aab17c50bfe625fbf318a85a3"
+}

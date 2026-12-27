@@ -1,0 +1,49 @@
+{
+  "scope": "model-only scoring on local laptop; excludes MQTT, JSON parsing and network",
+  "hardware": {
+    "machine": "arm64",
+    "system": "macOS-15.5-arm64-arm-64bit",
+    "cpu_model": "Apple M1 Pro",
+    "logical_cpus": 8,
+    "memory_gib": 16.0
+  },
+  "software": {
+    "python": "3.12.16",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5"
+  },
+  "model_file_bytes": {
+    "iforest": 1288941,
+    "baseline": 599
+  },
+  "single_sample": {
+    "iforest": {
+      "n": 2000,
+      "warmup": 200,
+      "median_ms": 3.0033335,
+      "p95_ms": 3.32680445,
+      "mean_ms": 3.0149955265,
+      "max_ms": 4.668875
+    },
+    "baseline": {
+      "n": 2000,
+      "warmup": 200,
+      "median_ms": 0.004959,
+      "p95_ms": 0.00545805,
+      "mean_ms": 0.005167951500000001,
+      "max_ms": 0.064333
+    }
+  },
+  "batch": {
+    "iforest": {
+      "rows": 100000,
+      "seconds": 0.334831042,
+      "rows_per_second": 298658.0915636848
+    },
+    "baseline": {
+      "rows": 100000,
+      "seconds": 0.005870375,
+      "rows_per_second": 17034686.881161768
+    }
+  }
+}

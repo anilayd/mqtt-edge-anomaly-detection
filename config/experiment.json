@@ -1,0 +1,32 @@
+{
+  "data": {
+    "raw_csv": "metropt+3+dataset/MetroPT3(AirCompressor).csv",
+    "processed_parquet": "data/processed/metropt3.parquet",
+    "failure_intervals": "config/failure_intervals.csv",
+    "gap_threshold_seconds": 60
+  },
+  "features": ["TP2", "TP3", "H1", "DV_pressure", "Reservoirs", "Oil_temperature", "Motor_current"],
+  "split": {
+    "train_start": "2020-02-01 00:00:00",
+    "train_end": "2020-02-29 23:59:59",
+    "calib_start": "2020-03-01 00:00:00",
+    "calib_end": "2020-03-31 23:59:59",
+    "test_start": "2020-04-01 00:00:00",
+    "test_end": "2020-09-30 23:59:59"
+  },
+  "seed": 42,
+  "isolation_forest": {
+    "n_estimators": 100,
+    "max_samples": 256,
+    "train_sample_size": 60000
+  },
+  "threshold": {
+    "primary_budget": 0.01,
+    "sensitivity_budgets": [0.01, 0.02, 0.05],
+    "rule": "alarm iff score > threshold; threshold = (1 - budget) quantile of calibration scores"
+  },
+  "paths": {
+    "models_dir": "models",
+    "results_dir": "results"
+  }
+}

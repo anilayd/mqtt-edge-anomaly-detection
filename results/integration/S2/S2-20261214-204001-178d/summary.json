@@ -1,0 +1,151 @@
+{
+  "run_id": "S2-20261214-204001-178d",
+  "scenario": "S2",
+  "label": "demo-1000x",
+  "title": "Documented air leakage (E3 onset)",
+  "source_window": [
+    "2020-06-05 08:00:00",
+    "2020-06-05 14:00:00"
+  ],
+  "replay_speed": 1000.0,
+  "max_gap_wait_seconds": 1.0,
+  "replay_mode": "time-scaled historical replay (accelerated), source gaps capped for waiting only",
+  "rows_in_window": 2179,
+  "first_source_timestamp": "2020-06-05 08:00:08",
+  "last_source_timestamp": "2020-06-05 13:59:58",
+  "max_source_gap_s": 10.0,
+  "observed_hours": 5.997,
+  "publisher": {
+    "run_id": "S2-20261214-204001-178d",
+    "attempted": 2179,
+    "acknowledged": 2179,
+    "failed": 0,
+    "interrupted": false,
+    "wall_seconds": 22.599,
+    "source_first": "2020-06-05T08:00:08",
+    "source_last": "2020-06-05T13:59:58"
+  },
+  "delivery": {
+    "expected_ids": 2179,
+    "unique_inference_received": 2179,
+    "missing_ids": [],
+    "missing_count": 0,
+    "unexpected_count": 0,
+    "duplicate_inference_receipts": 0,
+    "duplicate_alert_receipts": 0,
+    "complete": true
+  },
+  "persisted_in_sqlite": {
+    "unique_inference_rows": 2179,
+    "alert_rows": {
+      "baseline:raw": 6,
+      "iforest:debounce3": 1,
+      "iforest:raw": 1448
+    },
+    "duplicate_receipts": 0
+  },
+  "parity_vs_offline": {
+    "atol": 1e-09,
+    "rtol": 1e-07,
+    "iforest": {
+      "compared": 2179,
+      "max_abs_score_diff": 0.0,
+      "score_mismatches": 0,
+      "flag_mismatches": 0
+    },
+    "baseline": {
+      "compared": 2179,
+      "max_abs_score_diff": 0.0,
+      "score_mismatches": 0,
+      "flag_mismatches": 0
+    }
+  },
+  "latency_ms": {
+    "publish_to_inference_receipt": {
+      "n": 2179,
+      "median": 26.346208,
+      "p95": 53.642770199999994,
+      "max": 236.46775
+    },
+    "edge_processing_validation_plus_both_models": {
+      "median": 3.460417,
+      "p95": 4.7949872000000004
+    },
+    "model_only_iforest": {
+      "median": 3.366708,
+      "p95": 4.6384661
+    },
+    "model_only_baseline": {
+      "median": 0.017,
+      "p95": 0.026917
+    },
+    "clock": "single process, time.perf_counter_ns (monotonic); same host"
+  },
+  "throughput_msgs_per_s": 96.42,
+  "detection": {
+    "iforest": {
+      "raw_alarm_samples": 1448,
+      "raw_alarm_rate": 0.6645250114731528,
+      "raw_alarms_per_observed_hour": 241.44511347846228,
+      "debounce3_notifications_offline": 1,
+      "online_alerts_received": {
+        "raw": 1448,
+        "debounce3": 1
+      },
+      "online_matches_offline_policy": true,
+      "raw_alarms_outside_documented_intervals": 3,
+      "raw_alarms_inside_documented_intervals": 1445,
+      "event": {
+        "event_id": "E3",
+        "documented_onset": "2020-06-05 10:00:00",
+        "window_starts_before_onset": true,
+        "first_raw_alarm_delay_min": 0.73,
+        "first_debounce3_notification_delay_min": 1.88,
+        "raw_alarms_before_onset": 3
+      }
+    },
+    "baseline": {
+      "raw_alarm_samples": 6,
+      "raw_alarm_rate": 0.0027535566773749425,
+      "raw_alarms_per_observed_hour": 1.000463177396943,
+      "debounce3_notifications_offline": 0,
+      "online_alerts_received": {
+        "raw": 6,
+        "debounce3": 0
+      },
+      "online_matches_offline_policy": true,
+      "raw_alarms_outside_documented_intervals": 6,
+      "raw_alarms_inside_documented_intervals": 0,
+      "event": {
+        "event_id": "E3",
+        "documented_onset": "2020-06-05 10:00:00",
+        "window_starts_before_onset": true,
+        "first_raw_alarm_delay_min": null,
+        "first_debounce3_notification_delay_min": null,
+        "raw_alarms_before_onset": 6
+      }
+    }
+  },
+  "validation": {
+    "checks": {
+      "delivery_complete": true,
+      "score_parity": true,
+      "anomaly_flag_parity": true,
+      "mqtt_notification_counts": true,
+      "sqlite_persistence": true
+    },
+    "expected_notifications": {
+      "iforest:raw": 1448,
+      "iforest:debounce3": 1,
+      "baseline:raw": 6,
+      "baseline:debounce3": 0
+    },
+    "received_notifications": {
+      "iforest:raw": 1448,
+      "iforest:debounce3": 1,
+      "baseline:raw": 6,
+      "baseline:debounce3": 0
+    },
+    "passed": true
+  }
+}

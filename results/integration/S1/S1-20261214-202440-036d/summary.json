@@ -1,0 +1,134 @@
+{
+  "run_id": "S1-20261214-202440-036d",
+  "scenario": "S1",
+  "label": "demo-1000x",
+  "title": "Operation without documented failure",
+  "source_window": [
+    "2020-04-03 06:00:00",
+    "2020-04-03 11:59:59"
+  ],
+  "replay_speed": 1000.0,
+  "max_gap_wait_seconds": 1.0,
+  "replay_mode": "time-scaled historical replay (accelerated), source gaps capped for waiting only",
+  "rows_in_window": 2179,
+  "first_source_timestamp": "2020-04-03 06:00:04",
+  "last_source_timestamp": "2020-04-03 11:59:56",
+  "max_source_gap_s": 10.0,
+  "observed_hours": 5.998,
+  "publisher": {
+    "run_id": "S1-20261214-202440-036d",
+    "attempted": 2179,
+    "acknowledged": 2179,
+    "failed": 0,
+    "interrupted": false,
+    "wall_seconds": 22.599,
+    "source_first": "2020-04-03T06:00:04",
+    "source_last": "2020-04-03T11:59:56"
+  },
+  "delivery": {
+    "expected_ids": 2179,
+    "unique_inference_received": 2179,
+    "missing_ids": [],
+    "missing_count": 0,
+    "unexpected_count": 0,
+    "duplicate_inference_receipts": 0,
+    "duplicate_alert_receipts": 0,
+    "complete": true
+  },
+  "persisted_in_sqlite": {
+    "unique_inference_rows": 2179,
+    "alert_rows": {
+      "baseline:raw": 16,
+      "iforest:raw": 4
+    },
+    "duplicate_receipts": 0
+  },
+  "parity_vs_offline": {
+    "atol": 1e-09,
+    "rtol": 1e-07,
+    "iforest": {
+      "compared": 2179,
+      "max_abs_score_diff": 0.0,
+      "score_mismatches": 0,
+      "flag_mismatches": 0
+    },
+    "baseline": {
+      "compared": 2179,
+      "max_abs_score_diff": 0.0,
+      "score_mismatches": 0,
+      "flag_mismatches": 0
+    }
+  },
+  "latency_ms": {
+    "publish_to_inference_receipt": {
+      "n": 2179,
+      "median": 25.958417,
+      "p95": 46.9019003,
+      "max": 118.137542
+    },
+    "edge_processing_validation_plus_both_models": {
+      "median": 3.648,
+      "p95": 4.8637589
+    },
+    "model_only_iforest": {
+      "median": 3.57525,
+      "p95": 4.737020499999999
+    },
+    "model_only_baseline": {
+      "median": 0.016541,
+      "p95": 0.026
+    },
+    "clock": "single process, time.perf_counter_ns (monotonic); same host"
+  },
+  "throughput_msgs_per_s": 96.42,
+  "detection": {
+    "iforest": {
+      "raw_alarm_samples": 4,
+      "raw_alarm_rate": 0.0018357044515832951,
+      "raw_alarms_per_observed_hour": 0.6669136717302705,
+      "debounce3_notifications_offline": 0,
+      "online_alerts_received": {
+        "raw": 4,
+        "debounce3": 0
+      },
+      "online_matches_offline_policy": true,
+      "raw_alarms_outside_documented_intervals": 4,
+      "raw_alarms_inside_documented_intervals": 0
+    },
+    "baseline": {
+      "raw_alarm_samples": 16,
+      "raw_alarm_rate": 0.0073428178063331805,
+      "raw_alarms_per_observed_hour": 2.667654686921082,
+      "debounce3_notifications_offline": 0,
+      "online_alerts_received": {
+        "raw": 16,
+        "debounce3": 0
+      },
+      "online_matches_offline_policy": true,
+      "raw_alarms_outside_documented_intervals": 16,
+      "raw_alarms_inside_documented_intervals": 0
+    }
+  },
+  "validation": {
+    "checks": {
+      "delivery_complete": true,
+      "score_parity": true,
+      "anomaly_flag_parity": true,
+      "mqtt_notification_counts": true,
+      "sqlite_persistence": true
+    },
+    "expected_notifications": {
+      "iforest:raw": 4,
+      "iforest:debounce3": 0,
+      "baseline:raw": 16,
+      "baseline:debounce3": 0
+    },
+    "received_notifications": {
+      "iforest:raw": 4,
+      "iforest:debounce3": 0,
+      "baseline:raw": 16,
+      "baseline:debounce3": 0
+    },
+    "passed": true
+  }
+}

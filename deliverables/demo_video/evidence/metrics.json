@@ -1,0 +1,426 @@
+{
+  "test_window": [
+    "2020-04-01 00:00:09",
+    "2020-09-01 03:59:50"
+  ],
+  "test_rows": 1071650,
+  "positive_rows": 29954,
+  "prevalence": 0.027951290066719543,
+  "observed_hours": 2980.46,
+  "primary_budget": 0.01,
+  "threshold_rule": "alarm iff score > threshold; threshold = (1 - budget) quantile of calibration scores",
+  "methods": {
+    "iforest": {
+      "0.01": {
+        "sample_metrics": {
+          "tp": 19270,
+          "fp": 14290,
+          "tn": 1027406,
+          "fn": 10684,
+          "precision": 0.5741954707985697,
+          "recall": 0.643319756960673,
+          "f1": 0.6067953522058128,
+          "false_positive_rate": 0.013718013700734187,
+          "roc_auc": 0.9842901313102468,
+          "pr_auc_average_precision": 0.46247500340900954,
+          "alarms_total": 33560,
+          "alarms_per_observed_hour": 11.259990053750013,
+          "false_alarms_per_observed_hour_outside_events": 4.794554763649812,
+          "threshold": 0.7198022308662179,
+          "calib_alarm_rate": 0.009984898979379295,
+          "test_ties_at_threshold": 1,
+          "events_detected": 4,
+          "events_total": 4
+        },
+        "events": [
+          {
+            "event_id": "E1",
+            "observed_samples": 8657,
+            "alarm_samples": 187,
+            "alarm_rate": 0.021601016518424398,
+            "any_alarm": true,
+            "first_observation": "2020-04-18 00:00:01",
+            "first_alarm": "2020-04-18 00:23:59",
+            "delay_from_onset_min": 23.98,
+            "delay_from_first_observation_min": 23.97
+          },
+          {
+            "event_id": "E2",
+            "observed_samples": 2360,
+            "alarm_samples": 930,
+            "alarm_rate": 0.3940677966101695,
+            "any_alarm": true,
+            "first_observation": "2020-05-29 23:30:08",
+            "first_alarm": "2020-05-29 23:30:08",
+            "delay_from_onset_min": 0.13,
+            "delay_from_first_observation_min": 0.0
+          },
+          {
+            "event_id": "E3",
+            "observed_samples": 17315,
+            "alarm_samples": 17277,
+            "alarm_rate": 0.9978053710655501,
+            "any_alarm": true,
+            "first_observation": "2020-06-05 10:00:04",
+            "first_alarm": "2020-06-05 10:00:44",
+            "delay_from_onset_min": 0.73,
+            "delay_from_first_observation_min": 0.67
+          },
+          {
+            "event_id": "E4",
+            "observed_samples": 1622,
+            "alarm_samples": 876,
+            "alarm_rate": 0.5400739827373613,
+            "any_alarm": true,
+            "first_observation": "2020-07-15 14:30:00",
+            "first_alarm": "2020-07-15 14:33:09",
+            "delay_from_onset_min": 3.15,
+            "delay_from_first_observation_min": 3.15
+          }
+        ]
+      },
+      "0.02": {
+        "sample_metrics": {
+          "tp": 20759,
+          "fp": 15490,
+          "tn": 1026206,
+          "fn": 9195,
+          "precision": 0.5726778669756407,
+          "recall": 0.6930293116111371,
+          "f1": 0.6271317009803182,
+          "false_positive_rate": 0.01486998126132768,
+          "roc_auc": 0.9842901313102468,
+          "pr_auc_average_precision": 0.46247500340900954,
+          "alarms_total": 36249,
+          "alarms_per_observed_hour": 12.162198434397622,
+          "false_alarms_per_observed_hour_outside_events": 5.197176577252315,
+          "threshold": 0.7163428561404993,
+          "calib_alarm_rate": 0.01993508296882594,
+          "test_ties_at_threshold": 2,
+          "events_detected": 4,
+          "events_total": 4
+        },
+        "events": [
+          {
+            "event_id": "E1",
+            "observed_samples": 8657,
+            "alarm_samples": 675,
+            "alarm_rate": 0.07797158368949983,
+            "any_alarm": true,
+            "first_observation": "2020-04-18 00:00:01",
+            "first_alarm": "2020-04-18 00:23:59",
+            "delay_from_onset_min": 23.98,
+            "delay_from_first_observation_min": 23.97
+          },
+          {
+            "event_id": "E2",
+            "observed_samples": 2360,
+            "alarm_samples": 1869,
+            "alarm_rate": 0.7919491525423729,
+            "any_alarm": true,
+            "first_observation": "2020-05-29 23:30:08",
+            "first_alarm": "2020-05-29 23:30:08",
+            "delay_from_onset_min": 0.13,
+            "delay_from_first_observation_min": 0.0
+          },
+          {
+            "event_id": "E3",
+            "observed_samples": 17315,
+            "alarm_samples": 17289,
+            "alarm_rate": 0.9984984117816922,
+            "any_alarm": true,
+            "first_observation": "2020-06-05 10:00:04",
+            "first_alarm": "2020-06-05 10:00:04",
+            "delay_from_onset_min": 0.07,
+            "delay_from_first_observation_min": 0.0
+          },
+          {
+            "event_id": "E4",
+            "observed_samples": 1622,
+            "alarm_samples": 926,
+            "alarm_rate": 0.5709001233045623,
+            "any_alarm": true,
+            "first_observation": "2020-07-15 14:30:00",
+            "first_alarm": "2020-07-15 14:32:49",
+            "delay_from_onset_min": 2.82,
+            "delay_from_first_observation_min": 2.82
+          }
+        ]
+      },
+      "0.05": {
+        "sample_metrics": {
+          "tp": 24354,
+          "fp": 21816,
+          "tn": 1019880,
+          "fn": 5600,
+          "precision": 0.5274853801169591,
+          "recall": 0.8130466715630633,
+          "f1": 0.6398507697966476,
+          "false_positive_rate": 0.020942770251589714,
+          "roc_auc": 0.9842901313102468,
+          "pr_auc_average_precision": 0.46247500340900954,
+          "alarms_total": 46170,
+          "alarms_per_observed_hour": 15.49087427835632,
+          "false_alarms_per_observed_hour_outside_events": 7.3196645712935124,
+          "threshold": 0.7089385087793428,
+          "calib_alarm_rate": 0.049946191765604386,
+          "test_ties_at_threshold": 33,
+          "events_detected": 4,
+          "events_total": 4
+        },
+        "events": [
+          {
+            "event_id": "E1",
+            "observed_samples": 8657,
+            "alarm_samples": 3648,
+            "alarm_rate": 0.4213930922952524,
+            "any_alarm": true,
+            "first_observation": "2020-04-18 00:00:01",
+            "first_alarm": "2020-04-18 00:23:59",
+            "delay_from_onset_min": 23.98,
+            "delay_from_first_observation_min": 23.97
+          },
+          {
+            "event_id": "E2",
+            "observed_samples": 2360,
+            "alarm_samples": 2328,
+            "alarm_rate": 0.9864406779661017,
+            "any_alarm": true,
+            "first_observation": "2020-05-29 23:30:08",
+            "first_alarm": "2020-05-29 23:30:08",
+            "delay_from_onset_min": 0.13,
+            "delay_from_first_observation_min": 0.0
+          },
+          {
+            "event_id": "E3",
+            "observed_samples": 17315,
+            "alarm_samples": 17305,
+            "alarm_rate": 0.9994224660698816,
+            "any_alarm": true,
+            "first_observation": "2020-06-05 10:00:04",
+            "first_alarm": "2020-06-05 10:00:04",
+            "delay_from_onset_min": 0.07,
+            "delay_from_first_observation_min": 0.0
+          },
+          {
+            "event_id": "E4",
+            "observed_samples": 1622,
+            "alarm_samples": 1073,
+            "alarm_rate": 0.6615289765721332,
+            "any_alarm": true,
+            "first_observation": "2020-07-15 14:30:00",
+            "first_alarm": "2020-07-15 14:31:10",
+            "delay_from_onset_min": 1.17,
+            "delay_from_first_observation_min": 1.17
+          }
+        ]
+      }
+    },
+    "baseline": {
+      "0.01": {
+        "sample_metrics": {
+          "tp": 39,
+          "fp": 12079,
+          "tn": 1029617,
+          "fn": 29915,
+          "precision": 0.00321835286350883,
+          "recall": 0.001301996394471523,
+          "f1": 0.001853964632059327,
+          "false_positive_rate": 0.011595513470340674,
+          "roc_auc": 0.8849135167090425,
+          "pr_auc_average_precision": 0.10209429249298356,
+          "alarms_total": 12118,
+          "alarms_per_observed_hour": 4.0658092810292805,
+          "false_alarms_per_observed_hour_outside_events": 4.052724072087199,
+          "threshold": 3495.211115609639,
+          "calib_alarm_rate": 0.009919808373255571,
+          "test_ties_at_threshold": 136,
+          "events_detected": 2,
+          "events_total": 4
+        },
+        "events": [
+          {
+            "event_id": "E1",
+            "observed_samples": 8657,
+            "alarm_samples": 0,
+            "alarm_rate": 0.0,
+            "any_alarm": false,
+            "first_observation": "2020-04-18 00:00:01",
+            "first_alarm": null,
+            "delay_from_onset_min": null,
+            "delay_from_first_observation_min": null
+          },
+          {
+            "event_id": "E2",
+            "observed_samples": 2360,
+            "alarm_samples": 2,
+            "alarm_rate": 0.000847457627118644,
+            "any_alarm": true,
+            "first_observation": "2020-05-29 23:30:08",
+            "first_alarm": "2020-05-30 05:56:36",
+            "delay_from_onset_min": 386.6,
+            "delay_from_first_observation_min": 386.47
+          },
+          {
+            "event_id": "E3",
+            "observed_samples": 17315,
+            "alarm_samples": 0,
+            "alarm_rate": 0.0,
+            "any_alarm": false,
+            "first_observation": "2020-06-05 10:00:04",
+            "first_alarm": null,
+            "delay_from_onset_min": null,
+            "delay_from_first_observation_min": null
+          },
+          {
+            "event_id": "E4",
+            "observed_samples": 1622,
+            "alarm_samples": 37,
+            "alarm_rate": 0.02281134401972873,
+            "any_alarm": true,
+            "first_observation": "2020-07-15 14:30:00",
+            "first_alarm": "2020-07-15 14:32:59",
+            "delay_from_onset_min": 2.98,
+            "delay_from_first_observation_min": 2.98
+          }
+        ]
+      },
+      "0.02": {
+        "sample_metrics": {
+          "tp": 141,
+          "fp": 22838,
+          "tn": 1018858,
+          "fn": 29813,
+          "precision": 0.006136037251403455,
+          "recall": 0.004707217733858583,
+          "f1": 0.0053274894678178066,
+          "false_positive_rate": 0.021923862624028508,
+          "roc_auc": 0.8849135167090425,
+          "pr_auc_average_precision": 0.10209429249298356,
+          "alarms_total": 22979,
+          "alarms_per_observed_hour": 7.709872212309938,
+          "false_alarms_per_observed_hour_outside_events": 7.6625641492116445,
+          "threshold": 3433.8324564972345,
+          "calib_alarm_rate": 0.01987867111018538,
+          "test_ties_at_threshold": 101,
+          "events_detected": 2,
+          "events_total": 4
+        },
+        "events": [
+          {
+            "event_id": "E1",
+            "observed_samples": 8657,
+            "alarm_samples": 0,
+            "alarm_rate": 0.0,
+            "any_alarm": false,
+            "first_observation": "2020-04-18 00:00:01",
+            "first_alarm": null,
+            "delay_from_onset_min": null,
+            "delay_from_first_observation_min": null
+          },
+          {
+            "event_id": "E2",
+            "observed_samples": 2360,
+            "alarm_samples": 3,
+            "alarm_rate": 0.001271186440677966,
+            "any_alarm": true,
+            "first_observation": "2020-05-29 23:30:08",
+            "first_alarm": "2020-05-30 05:56:16",
+            "delay_from_onset_min": 386.27,
+            "delay_from_first_observation_min": 386.13
+          },
+          {
+            "event_id": "E3",
+            "observed_samples": 17315,
+            "alarm_samples": 0,
+            "alarm_rate": 0.0,
+            "any_alarm": false,
+            "first_observation": "2020-06-05 10:00:04",
+            "first_alarm": null,
+            "delay_from_onset_min": null,
+            "delay_from_first_observation_min": null
+          },
+          {
+            "event_id": "E4",
+            "observed_samples": 1622,
+            "alarm_samples": 138,
+            "alarm_rate": 0.08508014796547472,
+            "any_alarm": true,
+            "first_observation": "2020-07-15 14:30:00",
+            "first_alarm": "2020-07-15 14:31:00",
+            "delay_from_onset_min": 1.0,
+            "delay_from_first_observation_min": 1.0
+          }
+        ]
+      },
+      "0.05": {
+        "sample_metrics": {
+          "tp": 300,
+          "fp": 48341,
+          "tn": 993355,
+          "fn": 29654,
+          "precision": 0.006167636356160441,
+          "recall": 0.010015356880550177,
+          "f1": 0.007634073414339335,
+          "false_positive_rate": 0.04640605320554173,
+          "roc_auc": 0.8849135167090425,
+          "pr_auc_average_precision": 0.10209429249298356,
+          "alarms_total": 48641,
+          "alarms_per_observed_hour": 16.319939696199473,
+          "false_alarms_per_observed_hour_outside_events": 16.21928424279885,
+          "threshold": 3278.0250910580558,
+          "calib_alarm_rate": 0.04982902867458169,
+          "test_ties_at_threshold": 96,
+          "events_detected": 2,
+          "events_total": 4
+        },
+        "events": [
+          {
+            "event_id": "E1",
+            "observed_samples": 8657,
+            "alarm_samples": 0,
+            "alarm_rate": 0.0,
+            "any_alarm": false,
+            "first_observation": "2020-04-18 00:00:01",
+            "first_alarm": null,
+            "delay_from_onset_min": null,
+            "delay_from_first_observation_min": null
+          },
+          {
+            "event_id": "E2",
+            "observed_samples": 2360,
+            "alarm_samples": 7,
+            "alarm_rate": 0.0029661016949152543,
+            "any_alarm": true,
+            "first_observation": "2020-05-29 23:30:08",
+            "first_alarm": "2020-05-30 05:55:47",
+            "delay_from_onset_min": 385.78,
+            "delay_from_first_observation_min": 385.65
+          },
+          {
+            "event_id": "E3",
+            "observed_samples": 17315,
+            "alarm_samples": 0,
+            "alarm_rate": 0.0,
+            "any_alarm": false,
+            "first_observation": "2020-06-05 10:00:04",
+            "first_alarm": null,
+            "delay_from_onset_min": null,
+            "delay_from_first_observation_min": null
+          },
+          {
+            "event_id": "E4",
+            "observed_samples": 1622,
+            "alarm_samples": 293,
+            "alarm_rate": 0.18064118372379778,
+            "any_alarm": true,
+            "first_observation": "2020-07-15 14:30:00",
+            "first_alarm": "2020-07-15 14:30:00",
+            "delay_from_onset_min": 0.0,
+            "delay_from_first_observation_min": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

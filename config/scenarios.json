@@ -1,0 +1,44 @@
+{
+  "mqtt": {
+    "host": "127.0.0.1",
+    "port": 1883,
+    "device_id": "metro-compressor-01",
+    "topic_prefix": "industrial/metro-compressor-01",
+    "qos": 1
+  },
+  "policy": {
+    "main_model": "iforest",
+    "debounce_consecutive": 3,
+    "debounce_max_gap_seconds": 60,
+    "note": "Illustrative predeclared rule (3 consecutive anomalous observations); not tuned on test data."
+  },
+  "scenarios": {
+    "S1": {
+      "title": "Operation without documented failure",
+      "description": "Held-out test window outside all documented failure intervals, with ordinary loading/idle cycles. 'No documented failure' does not mean verified healthy.",
+      "start": "2020-04-03 06:00:00",
+      "end": "2020-04-03 11:59:59",
+      "replay_speed": 100,
+      "max_gap_wait_seconds": 1.0,
+      "expected_behaviour": "Few alarms; any alarms are false alarms relative to the documented labels.",
+      "selection_rule": "First 6-hour window (06:00-11:59:59) in the test period that is at least 48 h away from every documented interval, has >= 95% of nominal 10 s samples, no gap > 60 s, and >= 10 compressor loading cycles (Motor_current crossing 2 A upward). Selected by coverage and operating signals only, never by anomaly scores."
+    },
+    "S2": {
+      "title": "Documented air leakage (E3 onset)",
+      "description": "Two hours before and four hours after the documented start of E3 (2020-06-05 10:00). Chosen as a clear illustrative case based on earlier offline results; not an unbiased performance estimate.",
+      "start": "2020-06-05 08:00:00",
+      "end": "2020-06-05 14:00:00",
+      "event_id": "E3",
+      "replay_speed": 100,
+      "max_gap_wait_seconds": 1.0,
+      "expected_behaviour": "Isolation Forest scores rise after the documented onset; alarms and debounced notifications appear inside E3.",
+      "selection_rule": "Window around E3 onset with full coverage (no gap > 60 s observed in this window)."
+    },
+    "S3": {
+      "title": "Alert optimisation: raw vs 3-consecutive policy",
+      "description": "Same model scores and thresholds, two notification policies. Main evidence: the complete held-out test stream offline (src.policy_evaluate). Live demonstration: the S2 MQTT run, where both policies are computed on identical messages.",
+      "scope": "full_test_offline + S2_live",
+      "policies": ["raw", "debounce3"]
+    }
+  }
+}

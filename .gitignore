@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# raw and processed data are never committed
+metropt+3+dataset/
+metropt+3+dataset.zip
+*.zip
+data/
+.env
+
+data/runtime/
+*.db
+*.db-wal
+*.db-shm
+logs/

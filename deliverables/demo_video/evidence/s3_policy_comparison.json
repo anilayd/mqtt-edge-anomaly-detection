@@ -1,0 +1,178 @@
+{
+  "scope": "complete held-out test stream (Apr-Sep 2020), offline, same policy code as edge service",
+  "rows": 1071650,
+  "observed_hours": 2980.46,
+  "threshold_budget": 0.01,
+  "policy": {
+    "debounce_consecutive": 3,
+    "max_gap_seconds": 60,
+    "note": "Illustrative predeclared rule (3 consecutive anomalous observations); not tuned on test data."
+  },
+  "models": {
+    "iforest": {
+      "raw": {
+        "notifications_total": 33560,
+        "notifications_inside_documented_intervals": 19270,
+        "notifications_outside_documented_intervals": 14290,
+        "outside_notifications_per_observed_hour": 4.794554763649812,
+        "events_notified": 4,
+        "events_missed": [],
+        "events": [
+          {
+            "event_id": "E1",
+            "notifications": 187,
+            "notified": true,
+            "first_notification": "2020-04-18 00:23:59",
+            "delay_from_onset_min": 23.98
+          },
+          {
+            "event_id": "E2",
+            "notifications": 930,
+            "notified": true,
+            "first_notification": "2020-05-29 23:30:08",
+            "delay_from_onset_min": 0.13
+          },
+          {
+            "event_id": "E3",
+            "notifications": 17277,
+            "notified": true,
+            "first_notification": "2020-06-05 10:00:44",
+            "delay_from_onset_min": 0.73
+          },
+          {
+            "event_id": "E4",
+            "notifications": 876,
+            "notified": true,
+            "first_notification": "2020-07-15 14:33:09",
+            "delay_from_onset_min": 3.15
+          }
+        ]
+      },
+      "debounce3": {
+        "notifications_total": 265,
+        "notifications_inside_documented_intervals": 141,
+        "notifications_outside_documented_intervals": 124,
+        "outside_notifications_per_observed_hour": 0.041604254072258685,
+        "events_notified": 4,
+        "events_missed": [],
+        "events": [
+          {
+            "event_id": "E1",
+            "notifications": 10,
+            "notified": true,
+            "first_notification": "2020-04-18 00:24:18",
+            "delay_from_onset_min": 24.3
+          },
+          {
+            "event_id": "E2",
+            "notifications": 110,
+            "notified": true,
+            "first_notification": "2020-05-29 23:40:42",
+            "delay_from_onset_min": 10.7
+          },
+          {
+            "event_id": "E3",
+            "notifications": 9,
+            "notified": true,
+            "first_notification": "2020-06-05 10:01:53",
+            "delay_from_onset_min": 1.88
+          },
+          {
+            "event_id": "E4",
+            "notifications": 12,
+            "notified": true,
+            "first_notification": "2020-07-15 14:33:29",
+            "delay_from_onset_min": 3.48
+          }
+        ]
+      },
+      "reduction_percent": 99.21
+    },
+    "baseline": {
+      "raw": {
+        "notifications_total": 12118,
+        "notifications_inside_documented_intervals": 39,
+        "notifications_outside_documented_intervals": 12079,
+        "outside_notifications_per_observed_hour": 4.052724072087199,
+        "events_notified": 2,
+        "events_missed": [
+          "E1",
+          "E3"
+        ],
+        "events": [
+          {
+            "event_id": "E1",
+            "notifications": 0,
+            "notified": false,
+            "first_notification": null,
+            "delay_from_onset_min": null
+          },
+          {
+            "event_id": "E2",
+            "notifications": 2,
+            "notified": true,
+            "first_notification": "2020-05-30 05:56:36",
+            "delay_from_onset_min": 386.6
+          },
+          {
+            "event_id": "E3",
+            "notifications": 0,
+            "notified": false,
+            "first_notification": null,
+            "delay_from_onset_min": null
+          },
+          {
+            "event_id": "E4",
+            "notifications": 37,
+            "notified": true,
+            "first_notification": "2020-07-15 14:32:59",
+            "delay_from_onset_min": 2.98
+          }
+        ]
+      },
+      "debounce3": {
+        "notifications_total": 360,
+        "notifications_inside_documented_intervals": 6,
+        "notifications_outside_documented_intervals": 354,
+        "outside_notifications_per_observed_hour": 0.11877343501273852,
+        "events_notified": 1,
+        "events_missed": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "events": [
+          {
+            "event_id": "E1",
+            "notifications": 0,
+            "notified": false,
+            "first_notification": null,
+            "delay_from_onset_min": null
+          },
+          {
+            "event_id": "E2",
+            "notifications": 0,
+            "notified": false,
+            "first_notification": null,
+            "delay_from_onset_min": null
+          },
+          {
+            "event_id": "E3",
+            "notifications": 0,
+            "notified": false,
+            "first_notification": null,
+            "delay_from_onset_min": null
+          },
+          {
+            "event_id": "E4",
+            "notifications": 6,
+            "notified": true,
+            "first_notification": "2020-07-15 14:36:17",
+            "delay_from_onset_min": 6.28
+          }
+        ]
+      },
+      "reduction_percent": 97.03
+    }
+  }
+}

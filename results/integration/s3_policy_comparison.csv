@@ -1,0 +1,5 @@
+model,policy,notifications,inside_intervals,outside_intervals,outside_per_observed_hour,events_notified,E1_delay_min,E2_delay_min,E3_delay_min,E4_delay_min
+iforest,raw,33560,19270,14290,4.795,4,23.98,0.13,0.73,3.15
+iforest,debounce3,265,141,124,0.042,4,24.3,10.7,1.88,3.48
+baseline,raw,12118,39,12079,4.053,2,,386.6,,2.98
+baseline,debounce3,360,6,354,0.119,1,,,,6.28

@@ -1,0 +1,104 @@
+{
+  "model_version": "v1",
+  "created_utc": "2026-11-29T18:35:27+00:00",
+  "features": [
+    "TP2",
+    "TP3",
+    "H1",
+    "DV_pressure",
+    "Reservoirs",
+    "Oil_temperature",
+    "Motor_current"
+  ],
+  "seed": 42,
+  "config_sha256": "9cc66ca9f76a2ded356a29e0705b5d8cfd229a59080f0312a6a314f310a4f64e",
+  "dataset_fingerprint": {
+    "bytes": 218300507,
+    "sha256": "db30ccb4ea402e3c8bf2c99db06e288d4f2a772f6928f9dbe26a920d69793e24"
+  },
+  "train_window": [
+    "2020-02-01 00:00:00",
+    "2020-02-28 23:57:08"
+  ],
+  "train_rows": 214850,
+  "iforest_train_sample_rows": 60000,
+  "calib_window": [
+    "2020-03-01 04:00:09",
+    "2020-03-31 23:59:59"
+  ],
+  "calib_rows": 230448,
+  "iforest_params": {
+    "n_estimators": 100,
+    "max_samples": 256,
+    "train_sample_size": 60000,
+    "contamination": "auto (not used for thresholds)"
+  },
+  "baseline": {
+    "median": [
+      -0.0120000000000004,
+      8.936,
+      8.856,
+      -0.0180000000000006,
+      8.938,
+      56.62499999999999,
+      0.0375000000000005
+    ],
+    "scale": [
+      0.0029651999999983692,
+      0.6849611999999996,
+      0.7116480000000006,
+      0.002965199999998372,
+      0.6849611999999996,
+      2.9652,
+      0.003706500000001927
+    ],
+    "scale_source": [
+      "mad",
+      "mad",
+      "mad",
+      "mad",
+      "mad",
+      "mad",
+      "mad"
+    ],
+    "excluded": []
+  },
+  "primary_budget": 0.01,
+  "threshold_rule": "alarm iff score > threshold; threshold = (1 - budget) quantile of calibration scores",
+  "thresholds": {
+    "baseline": {
+      "0.01": {
+        "threshold": 3495.211115609639,
+        "calib_alarm_rate": 0.009919808373255571,
+        "calib_ties_at_threshold": 26
+      },
+      "0.02": {
+        "threshold": 3433.8324564972345,
+        "calib_alarm_rate": 0.01987867111018538,
+        "calib_ties_at_threshold": 31
+      },
+      "0.05": {
+        "threshold": 3278.0250910580558,
+        "calib_alarm_rate": 0.04982902867458169,
+        "calib_ties_at_threshold": 59
+      }
+    },
+    "iforest": {
+      "0.01": {
+        "threshold": 0.7198022308662179,
+        "calib_alarm_rate": 0.009984898979379295,
+        "calib_ties_at_threshold": 11
+      },
+      "0.02": {
+        "threshold": 0.7163428561404993,
+        "calib_alarm_rate": 0.01993508296882594,
+        "calib_ties_at_threshold": 19
+      },
+      "0.05": {
+        "threshold": 0.7089385087793428,
+        "calib_alarm_rate": 0.049946191765604386,
+        "calib_ties_at_threshold": 14
+      }
+    }
+  }
+}
